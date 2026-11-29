@@ -1,0 +1,30 @@
+#!/bin/bash
+# skill-profile: link skill profiles into the current git project for Claude Code (.claude/skills) and Codex (.agents/skills).
+# Library: ~/.agents/skill-library   Profiles: ~/.agents/profiles/<name>.txt   Global (always on): ~/.agents/skills
+set -euo pipefail
+LIB="$HOME/.agents/skill-library"; PROF="$HOME/.agents/profiles"
+list() { for f in "$PROF"/*.txt; do printf '  %-12s %s\n' "$(basename "$f" .txt)" "$(sed -n '1s/^# //p' "$f")"; done; }
+root=$(git rev-parse --show-toplevel 2>/dev/null || pwd); cd "$root"
+if [ $# -eq 0 ] || [ "$1" = --list ]; then
+  echo "usage: skill-profile <profile> [profile...] | --off"; list
+  [ -f .skill-profile ] && echo "current ($root): $(cat .skill-profile)"; exit 0
+fi
+for d in .claude/skills .agents/skills; do [ -d "$d" ] && find "$d" -maxdepth 1 -type l -lname "$LIB/*" -delete; done
+if [ "$1" = --off ]; then rm -f .skill-profile; echo "profile links removed from $root"; exit 0; fi
+names=""
+for p in "$@"; do
+  f="$PROF/$p.txt"; [ -f "$f" ] || { echo "no profile '$p'. Available:" >&2; list >&2; exit 1; }
+  names="$names $(grep -v '^#' "$f" || true)"
+done
+mkdir -p .claude/skills .agents/skills; n=0
+for s in $(printf '%s\n' $names | sort -u); do
+  [ -e "$LIB/$s" ] || { echo "missing in library: $s" >&2; continue; }
+  for d in .claude/skills .agents/skills; do [ -e "$d/$s" ] || ln -s "$LIB/$s" "$d/$s"; done; n=$((n+1))
+done
+echo "$*" > .skill-profile
+if ex=$(git rev-parse --git-path info/exclude 2>/dev/null); then
+  mkdir -p "$(dirname "$ex")"; touch "$ex"
+  { echo /.skill-profile; find .claude/skills .agents/skills -maxdepth 1 -type l -lname "$LIB/*" | sed 's|^|/|'; } |
+    while read -r l; do grep -qxF "$l" "$ex" || echo "$l" >> "$ex"; done
+fi
+echo "linked $n skills for '$*' in $root (start a new session if they don't show up)"

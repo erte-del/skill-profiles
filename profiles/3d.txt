@@ -1,0 +1,2 @@
+# Blender, three.js / react-three-fiber, shaders (pair with web for 3D sites)
+archviz lighting materials rendering asset-optimization export-pipeline lod-pipeline texture-workflow uv-workflow camera-cinematography scene-assembly animation-performance performance-optimization web-stack

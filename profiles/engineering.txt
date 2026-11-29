@@ -1,0 +1,2 @@
+# Backends, APIs, larger codebases (process on top of superpowers)
+api-and-interface-design code-simplification documentation-and-adrs git-workflow-and-versioning incremental-implementation observability-and-instrumentation performance-optimization security-and-hardening shipping-and-launch spec-driven-development ci-cd-and-automation deprecation-and-migration constraint-driven-development doubt-driven-development source-driven-development context-engineering idea-refine interview-me grill-with-docs improve-codebase-architecture domain-modeling to-spec

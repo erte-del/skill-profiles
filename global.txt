@@ -1,0 +1,2 @@
+# Always on in every project (installed globally, not per project)
+humanizer security-audit
