@@ -68,7 +68,7 @@ Create `~/.agents/profiles/<name>.txt`: first line `# what it is for`, then skil
 
 ## Credits and licenses
 
-The skills belong to their authors. The upstream repos are listed in `sources.tsv`; all but one declare an MIT license (`Motionsites-AI/claude-skill` declares none, so check it before reuse). `web-stack` and `local-tts` are written here. The code in this repo is MIT.
+The skills belong to their authors. [CREDITS.md](CREDITS.md) links every skill to its author, repo and license, and [docs/skills.md](docs/skills.md) links each skill to its exact folder. All but one upstream repo declare an MIT license (`Motionsites-AI/claude-skill` declares none, so check it before reuse). `web-stack` and `local-tts` are written here. The code in this repo is MIT.
 
 ## Check
 
